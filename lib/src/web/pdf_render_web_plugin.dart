@@ -221,6 +221,9 @@ class PdfRenderWebPlugin {
           PdfjsRenderContext(
             canvasContext: canvas.context2D,
             viewport: vp,
+            // Only the page's own content, as CoreGraphics draws it on iOS
+            // and macOS: no annotations (comments, notes, highlights).
+            annotationMode: 0,
           ),
         )
         .promise);
