@@ -125,6 +125,11 @@ class PdfjsRenderContext {
   external set intent(String intent);
   external bool get renderInteractiveForms;
   external set renderInteractiveForms(bool renderInteractiveForms);
+
+  /// pdf.js's `AnnotationMode`: 0 disable, 1 enable (pdf.js's default),
+  /// 2 enable forms, 3 enable storage.
+  external int get annotationMode;
+  external set annotationMode(int annotationMode);
   external List<int>? get transform;
   external set transform(List<int>? transform);
   external dynamic get imageLayer;
@@ -138,6 +143,7 @@ class PdfjsRenderContext {
       required PdfjsViewport viewport,
       String intent = 'display',
       bool renderInteractiveForms = false,
+      int annotationMode = 0,
       List<double>? transform,
       dynamic imageLayer,
       dynamic canvasFactory,
